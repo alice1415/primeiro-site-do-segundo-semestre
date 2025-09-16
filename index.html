@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosso Site - Funcionalidades</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f5a5e7;
+            color: #333;
+        }
+        header {
+            background-image: url(campos-de-flores-08.webp);
+            color: rgb(255, 255, 255);
+            padding: 150px;
+            text-align: center;
+        background-size:cover;
+        padding-top: 20%;
+        line-height: 5;
+        font-size:large;
+        }
+        nav {
+            background:#8d0544;
+            padding: 10px;
+           padding-top: 20px;
+            margin-top: 0px;
+
+        }
+        nav a {
+            color: rgb(255, 255, 255);
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        section {
+            padding: 20px;
+        }
+        .container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap; /* para não quebrar em telas pequenas */
+            gap: 20px;
+        }
+        .box {
+            background: rgb(226, 75, 193);
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 400px;
+            flex: 1;
+            min-width: 300px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        button {
+            margin-top: 10px;
+            padding: 10px;
+            background: #e608c1;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0096c7;
+        }
+        footer {
+            background: #8d0544;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+     <nav>
+        <a href="#media">Calcular Média</a>
+        <a href="#produto">Preço de Produto</a>
+    </nav>
+
+    <header>
+        <h1 href="#titulo">Bem-vindo ao Nosso Site</h1>
+     
+    </header>
+     <br> <br>
+
+    <!-- Coloquei as duas funcionalidades lado a lado -->
+    <div class="container">
+        <section id="media" class="box">
+            <h2>Calcular Média de um Aluno</h2>
+            <label>Nome do aluno:</label><br>
+            <input type="text" id="nomeAluno"><br><br>
+            <label>Nota 1:</label><br>
+            <input type="number" id="nota1"><br><br>
+            <label>Nota 2:</label><br>
+            <input type="number" id="nota2"><br><br>
+            <button onclick="calcularMedia()">Calcular Média</button>
+            <p id="resultadoMedia"></p>
+        </section>
+
+        <section id="produto" class="box">
+            <h2>Calcular Preço de Produto</h2>
+            <label>Nome do produto:</label><br>
+            <input type="text" id="nomeProduto"><br><br>
+            <label>Preço (R$):</label><br>
+            <input type="number" id="precoProduto"><br><br>
+            <button onclick="calcularPreco()">Calcular Preço Final</button>
+            <p id="resultadoProduto"></p>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 - Nosso site, Alice e Lara!</p>
+    </footer>
+
+    <script>
+        // Função 1 - Calcular média
+        function calcularMedia() {
+            let nome = document.getElementById("nomeAluno").value;
+            let n1 = Number(document.getElementById("nota1").value);
+            let n2 = Number(document.getElementById("nota2").value);
+            let media = (n1 + n2) / 2;
+            let msg = "";
+
+            if (media >= 7) {
+                msg = `Parabéns ${nome}! Sua média foi ${media.toFixed(2)} (Aprovado).`;
+            } else {
+                msg = `${nome}, sua média foi ${media.toFixed(2)} (Reprovado).`;
+            }
+
+            document.getElementById("resultadoMedia").innerText = msg;
+        }
+
+        // Função 2 - Calcular preço com imposto
+        function calcularPreco() {
+            let produto = document.getElementById("nomeProduto").value;
+            let preco = Number(document.getElementById("precoProduto").value);
+
+            let imposto = preco * 0.1;  // 10% de imposto
+            let desconto = preco * 0.05; // 5% de desconto
+            let precoFinal = preco + imposto - desconto;
+
+            let msg = `Produto: ${produto}\nPreço: R$ ${preco.toFixed(2)}\nImposto (10%): R$ ${imposto.toFixed(2)}\nDesconto (5%): R$ ${desconto.toFixed(2)}\nPreço Final: R$ ${precoFinal.toFixed(2)}`;
+
+            document.getElementById("resultadoProduto").innerText = msg;
+        }
+    </script>
+</body>
+</html>
